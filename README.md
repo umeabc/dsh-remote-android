@@ -15,7 +15,8 @@ WebView ──http://127.0.0.1:8321──▶ LocalProxy ──Tunnel(AES-GCM)─
 - Android **8.0（API 26）**及以上。
 - 系统 WebView **Chrome 119 或更新**。DSH 的前端用到 `Promise.withResolvers`
   （Chromium 119 引入），WebView 太旧时页面会白屏 —— App 会检测并给出提示，而不是留一张白屏。
-- 电脑端装好 [`dsh-remote-plugin`](https://github.com/umeabc/dsh-remote-plugin) 0.2.x。
+- 电脑端装好 [`dsh-remote-plugin`](https://github.com/umeabc/dsh-remote-plugin) 0.2.7 或更新
+  （0.2.x / 0.3.x 桌面端均可；0.2.7 起适配 DSH 0.3 的入口令牌与路由认证）。
 
 ## 构建
 
@@ -56,8 +57,10 @@ apksigner verify --print-certs dsh-remote-0.7.7.apk
 
 ### 内置壳资源
 
-`app/src/main/assets/dsh-web/` 里是 DSH 前端（约 5 MB），WebView 直接从 APK 读，第一次打开不用
-把整包 JS/CSS 拖过隧道。文件是内容哈希命名的，桌面端升级后哈希变化会自动回落到隧道。
+`app/src/main/assets/dsh-web/` 里是 DSH 0.3 的前端壳（12 个文件，约 0.8 MB），WebView 直接从
+APK 读，第一次打开不用把入口 JS/CSS 与字体拖过隧道。DSH 0.3 把大部分界面拆成了按需下发的
+`/plugins/*` 客户端模块，这些仍由桌面端下发并经 WebView 缓存。文件是内容哈希命名的，桌面端
+升级后哈希变化会自动回落到隧道。
 
 刷新：
 
@@ -106,7 +109,7 @@ dshm://relay?url=relay.example.com%3A9443&room=<32位hex>&key=<base64url 16字�
   `Cache-Control: immutable`（URL 带内容哈希），第二次启动直接命中 WebView 缓存。
 - 内置壳资源从 APK 读，不走网络。
 - 页面里的 `/plugins/events`（客户端 HMR 的 SSE）会长期占一条连接 —— 桌面插件侧已不再限制并发，
-  每次开关页面上游都会立即释放。
+  每次开关页面上游都会立即释放。DSH 0.3 已移除这条 SSE（改用 Remote 流），不再有常驻连接。
 
 ## 文件
 

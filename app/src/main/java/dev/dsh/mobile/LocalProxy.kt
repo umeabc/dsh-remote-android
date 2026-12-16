@@ -115,7 +115,13 @@ class LocalProxy(
     private fun requestPath(head: ByteArray): String =
         String(head, Charsets.ISO_8859_1).lines().firstOrNull()?.take(120) ?: ""
     private fun isStatic(path: String): Boolean =
-        path.startsWith("/assets/") || path.startsWith("/favicon") || path == "/manifest.webmanifest"
+        path.startsWith("/assets/") ||
+            path.startsWith("/favicon") ||
+            path == "/manifest.webmanifest" ||
+            path == "/apple-touch-icon.png" ||
+            path == "/icon-192.png" ||
+            path == "/icon-512.png" ||
+            path == "/icon-maskable-512.png"
 
     private fun writeStatus(client: Socket, code: Int, message: String) {
         runCatching {

@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased（已合入 main，随下一个版本发布）
+## 0.7.8
+
+- 适配 DSH **0.3.0-rc.2** 的前端壳：`app/src/main/assets/dsh-web/` 同步为
+  0.3 的 `index-*.js` / `index-*.css` 与字体（12 个文件，0.8 MB；原 0.2.2-rc.1 为
+  88 个文件 / 5.1 MB）。0.3 把界面主体拆成 `/plugins/*` 客户端模块由桌面端下发，
+  入口壳仍从 APK 读；旧哈希文件缺失时本来就会回落到隧道，0.2.x 桌面照常工作。
+- `LocalProxy` 的静态白名单补上 0.3 `index.html` 直接引用的 `/apple-touch-icon.png`、
+  `/icon-192.png`、`/icon-512.png`、`/icon-maskable-512.png`；未内置时仍回落到隧道。
+- `tools/sync-web-assets.mjs` 一并导出这些根图标。Desktop 0.3 的 `/plugins/*` 已自带
+  `Cache-Control: immutable`，无需 App 改动缓存逻辑。
 
 代码与资源瘦身，**行为无变化**：
 

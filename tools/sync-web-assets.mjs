@@ -42,7 +42,9 @@ fs.rmSync(target, { recursive: true, force: true });
 for (const [entryPath, value] of wanted) {
   const relative = entryPath.slice(prefix.length);
   if (relative.endsWith('.txt') || relative.endsWith('.map')) continue;
-  if (!/^(assets\/|favicon|manifest\.webmanifest)/.test(relative)) continue;
+  // 0.3 references its root icons directly from index.html, so carry those
+  // alongside the hashed assets and favicons.
+  if (!/^(assets\/|favicon|manifest\.webmanifest|apple-touch-icon\.png|icon-192\.png|icon-512\.png|icon-maskable-512\.png)/.test(relative)) continue;
   if (!Number.isFinite(Number(value.offset))) continue;
   const destination = path.join(target, relative);
   fs.mkdirSync(path.dirname(destination), { recursive: true });
